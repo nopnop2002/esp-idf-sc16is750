@@ -223,3 +223,29 @@ If you change to a shorter wire, it will be fixed.
 ![communication_error](https://user-images.githubusercontent.com/6020549/148180652-b1456e0c-516a-4edc-a815-024121ff1b7f.jpg)
 ![WriteRegister_i2c](https://user-images.githubusercontent.com/6020549/148201025-cc847b6b-01a1-462f-990f-de23760408e8.jpg)
 
+
+# How to use this component in your project   
+Create idf_component.yml in the same directory as main.c.   
+```
+YourProject --+-- CMakeLists.txt
+              +-- main --+-- main.c
+                         +-- CMakeLists.txt
+                         +-- idf_component.yml
+```
+
+Contents of idf_component.yml.
+```
+dependencies:
+  nopnop2002/sc16is750:
+    path: components/sc16is750/
+    git: https://github.com/nopnop2002/esp-idf-sc16is750.git
+```
+
+When you build a projects esp-idf will automaticly fetch repository to managed_components dir and link with your code.   
+```
+YourProject --+-- CMakeLists.txt
+              +-- main --+-- main.c
+              |          +-- CMakeLists.txt
+              |          +-- idf_component.yml
+              +-- managed_components ----- nopnop2002__sc16is750
+```
